@@ -6,4 +6,9 @@ export class AppResolver {
 	public sayHello(): string {
 		return 'GraphQL API Server';
 	}
+
+	@Query(() => String)
+	public greet(): string {
+		return 'My name is Deen';
+	}
 }
