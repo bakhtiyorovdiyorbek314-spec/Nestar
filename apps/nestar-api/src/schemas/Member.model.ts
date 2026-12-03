@@ -60,7 +60,7 @@ const MemberSchema = new Schema(
 			default: 0,
 		},
 
-		MemberArticle: {
+		MemberArticles: {
 			type: Number,
 			default: 0,
 		},
