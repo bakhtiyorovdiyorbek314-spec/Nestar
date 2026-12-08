@@ -17,8 +17,8 @@ export class MemberService {
 			//TODO: AUTHENTICATION via TOKENSs
 			return result;
 		} catch (err) {
-			console.log('Error,ServiceModel;', err);
-			throw new InternalServerErrorException(err);
+			console.log('Error,ServiceModel;', err instanceof Error ? err.message : err);
+			throw new InternalServerErrorException(Message.USED_MEMBER_NICK_OR_PHONE);
 		}
 	}
 
