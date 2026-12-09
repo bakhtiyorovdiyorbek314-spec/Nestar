@@ -60,7 +60,7 @@ export class MemberService {
 	}
 
 	public async getAllMembersByAdmin(): Promise<string> {
-		return 'etAllMembersByAdmin';
+		return 'getAllMembersByAdmin';
 	}
 
 	public async updateMemberByAdmin(): Promise<string> {
