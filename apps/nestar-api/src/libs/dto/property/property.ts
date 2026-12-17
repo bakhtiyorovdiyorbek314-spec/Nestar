@@ -2,6 +2,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import type { ObjectId } from 'mongoose';
 import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 import { PropertyLocation, PropertyType } from '../../enums/property.enum';
+import { Member } from '../member/member';
 
 @ObjectType()
 export class Property {
@@ -73,4 +74,9 @@ export class Property {
 
 	@Field(() => Date)
 	updatedAt: Date;
+
+	//from aggregation
+
+	@Field(() => Member, { nullable: true })
+	memberData?: Member;
 }
