@@ -97,13 +97,11 @@ export class CommentService {
 		return result[0];
 	}
 
-	// public async removePropertyByAdmin(propertyId: ObjectId): Promise<Property> {
-	//         const search: T = { _id: propertyId, propertyStatus: PropertyStatus.DELETE };
+	public async removeCommentByAdmin(input: ObjectId): Promise<Comment> {
+		const result = await this.commentModel.findOneAndDelete(input).exec();
 
-	//         const result = await this.propertyModel.findOneAndDelete(search).exec();
+		if (!result) throw new InternalServerErrorException(Message.REMOVE_FAILED);
 
-	//         if (!result) throw new InternalServerErrorException(Message.REMOVE_FAILED);
-
-	//         return result;
-	//     }
+		return result;
+	}
 }

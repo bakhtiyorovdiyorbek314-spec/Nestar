@@ -9,6 +9,9 @@ import { Comment, Comments } from '../../libs/dto/comment/comment';
 import { shapeIntoMongoObjectId } from '../../libs/config';
 import { CommentUpdate } from '../../libs/dto/comment/comment.update';
 import { WithoutGuard } from '../auth/guards/without.guard';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { MemberType } from '../../libs/enums/member.enum';
+import { RolesGuard } from '../auth/guards/roles.guard';
 
 @Resolver()
 export class CommentResolver {
@@ -48,13 +51,13 @@ export class CommentResolver {
 		return await this.commentService.getComments(memberId, input);
 	}
 
-	// @Roles(MemberType.ADMIN)
-	// @UseGuards(RolesGuard)
-	// @Mutation((returns) => Property)
-	// public async removePropertyByAdmin(@Args('propertyId') input: string): Promise<Property> {
-	// 	console.log('Query:removePropertyByAdmin');
-	// 	const propertyId = shapeIntoMongoObjectId(input);
+	@Roles(MemberType.ADMIN)
+	@UseGuards(RolesGuard)
+	@Mutation((returns) => Comment)
+	public async removeCommentByAdmin(@Args('commentId') input: string): Promise<Comment> {
+		console.log('Query:removeCommentByAdmin');
+		const commentId = shapeIntoMongoObjectId(input);
 
-	// 	return await this.propertyService.removePropertyByAdmin(propertyId);
-	// }
+		return await this.commentService.removeCommentByAdmin(commentId);
+	}
 }
