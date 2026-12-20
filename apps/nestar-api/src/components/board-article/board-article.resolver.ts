@@ -67,15 +67,15 @@ export class BoardArticleResolver {
 	}
 
 	@UseGuards(AuthGuard)
-	@Mutation(() => Property)
-	public async likeTargetProperty(
-		@Args('propertyId') input: string,
+	@Mutation(() => BoardArticle)
+	public async likeTargetBoardArticle(
+		@Args('articleId') input: string,
 		@AuthMember('_id') memberId: ObjectId,
-	): Promise<Property> {
-		console.log('Mutation: likeTargetProperty');
+	): Promise<BoardArticle> {
+		console.log('Mutation: likeTargetBoardArticle');
 		const likeRefId = shapeIntoMongoObjectId(input);
 
-		return await this.propertyService.likeTargetProperty(memberId, likeRefId);
+		return await this.boardArticleService.likeTargetBoardArticle(memberId, likeRefId);
 	}
 
 	//**ADMIN */
