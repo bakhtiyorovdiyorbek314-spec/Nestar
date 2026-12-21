@@ -8,7 +8,7 @@ import { AppResolver } from './app.resolver.js';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
 import { T } from './libs/types/common.js';
-import { FollowResolver } from './compoonents/follow/follow.resolver';
+
 @Module({
 	imports: [
 		ConfigModule.forRoot(),
@@ -31,6 +31,6 @@ import { FollowResolver } from './compoonents/follow/follow.resolver';
 		DatabaseModule,
 	],
 	controllers: [AppController],
-	providers: [AppService, AppResolver, FollowResolver],
+	providers: [AppService, AppResolver],
 })
 export class AppModule {}
