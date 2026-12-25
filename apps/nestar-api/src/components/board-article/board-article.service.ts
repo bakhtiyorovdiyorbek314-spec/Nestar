@@ -33,7 +33,7 @@ export class BoardArticleService {
 		try {
 			const result = await this.boardArticleModel.create(input);
 			//increase memberArticles
-			await this.memberService.memberStatsEditor({ _id: memberId, targetKey: 'memberArticle', modifier: 1 });
+			await this.memberService.memberStatsEditor({ _id: memberId, targetKey: 'memberArticles', modifier: 1 });
 
 			return result;
 		} catch (err: any) {
