@@ -6,9 +6,13 @@ import { JwtModule } from '@nestjs/jwt';
 @Module({
 	imports: [
 		HttpModule,
-		JwtModule.register({
-			secret: `${process.env.SECRET_TOKEN}`,
-			signOptions: { expiresIn: '30d' },
+		// registerAsync: the factory runs after ConfigModule has loaded .env
+		JwtModule.registerAsync({
+			useFactory: () => {
+				const secret = process.env.SECRET_TOKEN;
+				if (!secret) throw new Error('SECRET_TOKEN is not defined!');
+				return { secret, signOptions: { expiresIn: '30d' } };
+			},
 		}),
 	],
 

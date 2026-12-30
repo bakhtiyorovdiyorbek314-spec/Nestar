@@ -1,6 +1,6 @@
 import { ObjectId } from 'bson';
 
-export const availableAgentSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews', 'memberRanks'];
+export const availableAgentSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews', 'memberRank'];
 
 export const availableMemberSorts = ['createdAt', 'updatedAt', 'memberLikes', 'memberViews'];
 
@@ -10,7 +10,7 @@ export const availablePropertySorts = [
 	'createdAt',
 	'propertyLikes',
 	'propertyViews',
-	'propertyRanks',
+	'propertyRank',
 	'propertyPrice',
 ];
 export const availableBoardArticleSorts = ['createdAt', 'updatedAt', 'articleLikes', 'articleViews'];
@@ -21,7 +21,15 @@ import { v4 as uuidv4 } from 'uuid';
 import * as path from 'path';
 import { T } from './types/common';
 
+export const availableUploadTargets = ['member', 'property', 'article'];
 export const validMimeTypes = ['image/png', 'image/jpg', 'image/jpeg'];
+export const validImageExtensions = ['.png', '.jpg', '.jpeg'];
+
+// mimetype is sent by the client, so the real file extension is checked too
+export const isValidImage = (filename: string, mimetype: string): boolean => {
+	const ext = path.parse(filename).ext.toLowerCase();
+	return validMimeTypes.includes(mimetype) && validImageExtensions.includes(ext);
+};
 export const getSerialForImage = (filename: string) => {
 	const ext = path.parse(filename).ext;
 	return uuidv4() + ext;

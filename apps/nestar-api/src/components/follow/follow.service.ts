@@ -113,7 +113,7 @@ export class FollowService {
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
-							lookupAuthMemberLiked(memberId, 'followerId'),
+							lookupAuthMemberLiked(memberId, '$followerId'),
 
 							//meFollowed
 							lookupAuthMemberFollowed({ followerId: memberId, followingId: '$followerId' }),

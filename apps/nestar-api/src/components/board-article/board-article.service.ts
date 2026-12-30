@@ -52,7 +52,7 @@ export class BoardArticleService {
 		if (!targetBoardArticle) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
 		if (memberId) {
-			const viewInput = { memberId: memberId, viewRefId: articleId, viewGroup: ViewGroup.PROPERTY };
+			const viewInput = { memberId: memberId, viewRefId: articleId, viewGroup: ViewGroup.ARTICLE };
 			const newView = await this.viewService.recordView(viewInput);
 			if (newView) {
 				await this.boardArticleStatsEditor({ _id: articleId, targetKey: 'articleViews', modifier: 1 });
@@ -79,7 +79,7 @@ export class BoardArticleService {
 
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 
-		if (articleStatus === BoardArticleStatus.ACTIVE) {
+		if (articleStatus === BoardArticleStatus.DELETE) {
 			await this.memberService.memberStatsEditor({ _id: memberId, targetKey: 'memberArticles', modifier: -1 });
 		}
 

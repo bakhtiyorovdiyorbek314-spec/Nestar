@@ -22,7 +22,7 @@ export class MemberUpdate {
 	memberPhone?: string;
 
 	@IsOptional()
-	@Length(5, 12)
+	@Length(3, 8)
 	@Field(() => String, { nullable: true })
 	memberNick?: string;
 
